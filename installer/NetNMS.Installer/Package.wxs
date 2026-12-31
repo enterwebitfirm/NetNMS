@@ -1,0 +1,28 @@
+<!--
+  Enterweb/NetNMS Windows MSI Installer Scaffold (WiX Toolset v5)
+  Registers NT SERVICE\NetNMS with least-privilege ACLs and Windows Firewall rules.
+  Build on Windows: dotnet build installer/NetNMS.Installer/NetNMS.Installer.wixproj -c Release
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Enterweb NetNMS"
+           Manufacturer="Enterweb"
+           Version="0.1.0.0"
+           UpgradeCode="7A9C3F41-2B8E-4D1A-9F5C-8E2B4A6D0C19"
+           Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of NetNMS is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Feature Id="ProductFeature" Title="NetNMS Core Service" Level="1">
+      <ComponentGroupRef Id="NetNMSServiceComponents" />
+    </Feature>
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="EnterwebFolder" Name="Enterweb">
+        <Directory Id="INSTALLFOLDER" Name="NetNMS" />
+      </Directory>
+    </StandardDirectory>
+    <ComponentGroup Id="NetNMSServiceComponents" Directory="INSTALLFOLDER">
+      <!-- Populated during Phase 5 MSI packaging with signed win-x64 publish output,
+           ServiceInstall (NT SERVICE\NetNMS), ServiceControl, FirewallException (8443/6514),
+           and CreateFolder/PermissionEx ACLs locking C:\ProgramData\Enterweb\NetNMS. -->
+    </ComponentGroup>
+  </Package>
+</Wix>

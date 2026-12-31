@@ -1,0 +1,113 @@
+# ==========================
+# Secrets & Environment
+# ==========================
+.env
+.env.*
+!.env.example
+*.secrets
+secrets.json
+appsettings.Local.json
+appsettings.*.local.json
+bootstrap.token
+
+# ==========================
+# Keys, Certificates & Vault
+# ==========================
+*.pem
+*.key
+*.crt
+*.cer
+*.der
+*.pfx
+*.p12
+*.p7b
+*.csr
+*.jks
+*.keystore
+*.dpapi
+*.kek
+*.dek
+master.kek*
+certs/
+keys/
+
+# ==========================
+# Local Databases & Backups
+# ==========================
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlcipher
+*.bak
+backups/
+data/
+logs/
+*.log
+
+# ==========================
+# .NET / C# Build Artifacts
+# ==========================
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+publish/
+artifacts/
+TestResults/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.nupkg
+*.snupkg
+*.msi
+*.wixobj
+*.wixpdb
+*.cab
+*.exe
+*.dll
+*.pdb
+
+# ==========================
+# Node / React / Vite
+# ==========================
+node_modules/
+src/NetNMS.Web/dist/
+src/NetNMS.Web/.vite/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==========================
+# IDEs & OS Files
+# ==========================
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ==========================
+# Security / Scanner Outputs
+# ==========================
+*.sarif
+sbom*.json
+gitleaks-report.*

@@ -1,0 +1,14 @@
+# Default repository owners
+*                           @Enterweb/maintainers
+
+# Security-critical paths require security owner review
+/SECURITY.md                @Enterweb/security @Enterweb/maintainers
+/docs/SECURITY_MODEL.md     @Enterweb/security @Enterweb/maintainers
+/BannedSymbols.txt          @Enterweb/security @Enterweb/maintainers
+/Directory.Build.props      @Enterweb/security @Enterweb/maintainers
+/.github/workflows/         @Enterweb/security @Enterweb/maintainers
+/src/NetNMS.Security/       @Enterweb/security @Enterweb/maintainers
+/src/NetNMS.Api/            @Enterweb/security @Enterweb/maintainers
+/src/NetNMS.ProbeContracts/ @Enterweb/security @Enterweb/maintainers
+/src/NetNMS.AIOps/          @Enterweb/security @Enterweb/maintainers
+/installer/                 @Enterweb/security @Enterweb/maintainers

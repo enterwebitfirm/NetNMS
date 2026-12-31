@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>ASP.NET Core REST API, SignalR telemetry hub, and zero-trust web security middleware.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\NetNMS.Core\NetNMS.Core.csproj" />
+    <ProjectReference Include="..\NetNMS.Security\NetNMS.Security.csproj" />
+    <ProjectReference Include="..\NetNMS.Storage\NetNMS.Storage.csproj" />
+    <ProjectReference Include="..\NetNMS.AIOps\NetNMS.AIOps.csproj" />
+    <ProjectReference Include="..\NetNMS.Notifications\NetNMS.Notifications.csproj" />
+    <ProjectReference Include="..\NetNMS.ProbeContracts\NetNMS.ProbeContracts.csproj" />
+  </ItemGroup>
+</Project>

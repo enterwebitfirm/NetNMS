@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Deterministic root-cause correlator, secret/PII redaction proxy, and opt-in LLM triage adapter.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NetNMS.Core\NetNMS.Core.csproj" />
+    <ProjectReference Include="..\NetNMS.Security\NetNMS.Security.csproj" />
+  </ItemGroup>
+</Project>

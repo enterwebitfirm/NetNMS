@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Zero-shell native protocol collectors (ICMP, TCP, HTTP/TLS, SNMPv3 authPriv, CIM/WinRM).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NetNMS.Core\NetNMS.Core.csproj" />
+    <ProjectReference Include="..\NetNMS.Security\NetNMS.Security.csproj" />
+  </ItemGroup>
+</Project>

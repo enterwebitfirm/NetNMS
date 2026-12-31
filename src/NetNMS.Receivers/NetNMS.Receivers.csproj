@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Passive telemetry receivers: RFC 5424/5425 Syslog TLS and NetFlow v9 / IPFIX.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NetNMS.Core\NetNMS.Core.csproj" />
+    <ProjectReference Include="..\NetNMS.Security\NetNMS.Security.csproj" />
+  </ItemGroup>
+</Project>

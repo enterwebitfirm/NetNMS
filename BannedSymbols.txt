@@ -1,0 +1,25 @@
+# Enterweb/NetNMS — Roslyn Banned API List (Zero-Trust P0)
+# Enforced as build errors via TreatWarningsAsErrors=true.
+# Any change to this file requires @Enterweb/security review (see CODEOWNERS).
+
+# --- Ban raw shell / process execution (use native OS/protocol APIs) ---
+M:System.Diagnostics.Process.Start(System.String);Raw shell/process execution is banned by SECURITY_MODEL.md
+M:System.Diagnostics.Process.Start(System.String,System.String);Raw shell/process execution is banned by SECURITY_MODEL.md
+M:System.Diagnostics.Process.Start(System.String,System.Collections.Generic.IEnumerable{System.String});Raw shell/process execution is banned by SECURITY_MODEL.md
+M:System.Diagnostics.Process.Start(System.Diagnostics.ProcessStartInfo);Raw shell/process execution is banned by SECURITY_MODEL.md
+M:System.Diagnostics.Process.Start;Raw shell/process execution is banned by SECURITY_MODEL.md
+
+# --- Ban broken / legacy cryptographic primitives ---
+T:System.Security.Cryptography.MD5;MD5 is cryptographically broken; use SHA-256 or higher
+T:System.Security.Cryptography.SHA1;SHA-1 is deprecated; use SHA-256/SHA-384/SHA-512
+T:System.Security.Cryptography.DES;DES is broken; use AES-256-GCM
+T:System.Security.Cryptography.TripleDES;TripleDES is deprecated; use AES-256-GCM
+T:System.Security.Cryptography.RC2;RC2 is broken; use AES-256-GCM
+M:System.Security.Cryptography.Aes.Create;Specify explicit AES-GCM or authenticated mode via AesGcm
+
+# --- Ban unsafe deserialization ---
+T:System.Runtime.Serialization.Formatters.Binary.BinaryFormatter;BinaryFormatter is unsafe and banned
+
+# --- Ban insecure non-cryptographic randomness for security decisions ---
+# (Use System.Security.Cryptography.RandomNumberGenerator instead of System.Random)
+M:System.Random.#ctor;Use RandomNumberGenerator for cryptographic/security values (or document deterministic PRNG via dedicated helper)

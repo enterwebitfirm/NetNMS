@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Pluggable PostgreSQL/TimescaleDB storage provider scaffold for v2.0 scale-out.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NetNMS.Core\NetNMS.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>NetNMS SQLite WAL storage provider with parameterized queries and immutable audit triggers.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NetNMS.Core\NetNMS.Core.csproj" />
+    <ProjectReference Include="..\NetNMS.Security\NetNMS.Security.csproj" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+  </ItemGroup>
+</Project>

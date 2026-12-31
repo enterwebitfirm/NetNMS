@@ -1,0 +1,208 @@
+name: CI & Security Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Weekly scheduled security scan for newly disclosed CVEs
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_VERSION: "10.0.x"
+  NODE_VERSION: "22"
+  DOTNET_NOLOGO: "true"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "true"
+
+jobs:
+  dotnet-build-test:
+    name: .NET Lint, Build, Test & Vuln Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore dependencies (locked mode)
+        run: dotnet restore NetNMS.sln --locked-mode
+
+      - name: Verify formatting (dotnet format)
+        run: dotnet format NetNMS.sln --verify-no-changes --no-restore
+
+      - name: Build (WarningsAsErrors + BannedApiAnalyzers)
+        run: dotnet build NetNMS.sln --configuration Release --no-restore
+
+      - name: Run unit & integration tests
+        run: dotnet test NetNMS.sln --configuration Release --no-build --verbosity normal
+
+      - name: NuGet vulnerability scan
+        run: |
+          OUTPUT=$(dotnet list NetNMS.sln package --vulnerable --include-transitive)
+          echo "$OUTPUT"
+          if echo "$OUTPUT" | grep -qE "(Critical|High|Moderate|Low)"; then
+            echo "::error::Vulnerable NuGet packages detected!"
+            exit 1
+          fi
+
+  dotnet-windows-smoke:
+    name: Windows Service Build Smoke Test
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore & Build (win-x64)
+        run: |
+          dotnet restore NetNMS.sln --locked-mode
+          dotnet build NetNMS.sln --configuration Release --no-restore
+          dotnet test NetNMS.sln --configuration Release --no-build
+
+  web-lint-build:
+    name: Web Dashboard Lint, Typecheck, Build & Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: src/NetNMS.Web
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: src/NetNMS.Web/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Production build
+        run: npm run build
+
+      - name: npm vulnerability audit
+        run: npm audit --audit-level=moderate
+
+  codeql:
+    name: SAST (CodeQL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: csharp
+            build-mode: manual
+          - language: javascript-typescript
+            build-mode: none
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        if: matrix.language == 'csharp'
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          queries: +security-extended,security-and-quality
+
+      - name: Build .NET for CodeQL
+        if: matrix.language == 'csharp'
+        run: dotnet build NetNMS.sln --configuration Release
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{ matrix.language }}"
+
+  semgrep:
+    name: SAST (Semgrep)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Semgrep security rules
+        run: |
+          semgrep scan \
+            --config p/default \
+            --config p/owasp-top-ten \
+            --config p/csharp \
+            --config p/typescript \
+            --config p/security-audit \
+            --error \
+            --exclude node_modules \
+            --exclude dist \
+            --exclude docs
+
+  gitleaks:
+    name: Secret Scanning (Gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  sbom:
+    name: CycloneDX SBOM Generation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: [dotnet-build-test, web-lint-build]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Install CycloneDX .NET tool
+        run: dotnet tool install --global CycloneDX
+
+      - name: Generate .NET SBOM
+        run: dotnet CycloneDX NetNMS.sln -o artifacts/ -fn sbom-dotnet.json -j
+
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-dotnet
+          path: artifacts/sbom-dotnet.json
+          retention-days: 30

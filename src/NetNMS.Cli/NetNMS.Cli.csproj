@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>netnms-cli</AssemblyName>
+    <Description>Local admin CLI companion (audit verify, bootstrap token, backup, cert rotation).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NetNMS.Core\NetNMS.Core.csproj" />
+    <ProjectReference Include="..\NetNMS.Security\NetNMS.Security.csproj" />
+    <ProjectReference Include="..\NetNMS.Storage\NetNMS.Storage.csproj" />
+  </ItemGroup>
+</Project>
