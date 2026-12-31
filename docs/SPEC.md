@@ -1,7 +1,7 @@
 # Enterweb/NetNMS — Product Specification (`SPEC.md`)
 
 **Status:** Draft for Approval  
-**Repository:** `https://github.com/Enterweb/NetNMS` (Public)  
+**Repository:** `https://github.com/enterwebitfirm/NetNMS` (Public)  
 **Target Platform:** Windows-Native (Windows Server 2019 / 2022 / 2025, Windows 11 x64)  
 **Tech Stack:** C# / .NET 9 Windows Worker Service, ASP.NET Core (Kestrel TLS 1.3), React + TypeScript SPA (embedded), SQLite (WAL) default / pluggable TimescaleDB  
 **Target Scale (v1.0):** Up to **500 nodes / 10,000 sensors** via a single signed Windows MSI installer (mTLS probe-ready architecture for v2.0 distributed expansion)  

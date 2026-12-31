@@ -12,7 +12,7 @@
 **Please do not report security vulnerabilities through public GitHub issues, discussions, or pull requests.**
 
 Instead, report vulnerabilities privately using **GitHub Private Vulnerability Reporting**:
-1. Navigate to the **Security** tab of `Enterweb/NetNMS`.
+1. Navigate to the **Security** tab of `enterwebitfirm/NetNMS`.
 2. Select **Report a vulnerability**.
 3. Provide:
    - Affected component/file and version/commit

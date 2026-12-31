@@ -1,6 +1,6 @@
 # NetNMS
 
-[![CI](https://github.com/Enterweb/NetNMS/actions/workflows/ci.yml/badge.svg)](https://github.com/Enterweb/NetNMS/actions/workflows/ci.yml)
+[![CI](https://github.com/enterwebitfirm/NetNMS/actions/workflows/ci.yml/badge.svg)](https://github.com/enterwebitfirm/NetNMS/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 **Enterweb/NetNMS** is a next-generation, Windows-native Network Monitoring System (NMS) with an embedded HTTPS web dashboard, L2/L3 topology discovery, dependency-aware alerting, and privacy-first AIOps root-cause triage — engineered with **zero-trust, defense-in-depth security** as a non-negotiable P0 requirement.
