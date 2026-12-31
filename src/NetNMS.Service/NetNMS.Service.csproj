@@ -11,6 +11,6 @@
     <ProjectReference Include="..\NetNMS.AIOps\NetNMS.AIOps.csproj" />
     <ProjectReference Include="..\NetNMS.Notifications\NetNMS.Notifications.csproj" />
     <ProjectReference Include="..\NetNMS.Api\NetNMS.Api.csproj" />
-    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="11.0.1" />
   </ItemGroup>
 </Project>
